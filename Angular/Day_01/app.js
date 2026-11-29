@@ -1,1 +1,6 @@
-console.log("Hello, World!");
+myFunction("John");
+
+function myFunction() {
+    console.log("Hello, World!");
+}
+
