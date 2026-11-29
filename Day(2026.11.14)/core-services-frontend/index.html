@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #eef2f7 0%, #d9e4f5 100%);
+            min-height: 100vh;
+            padding: 40px 15px;
+        }
+
+        .product-card {
+            max-width: 720px;
+            margin: 0 auto;
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-card .card-header {
+            background: linear-gradient(135deg, #0d6efd, #6610f2);
+            color: #fff;
+            border-radius: 16px 16px 0 0 !important;
+            padding: 22px 30px;
+        }
+
+        .product-card .card-body {
+            padding: 30px;
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 220px;
+            border: 2px dashed #b6c2d1;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8fafc;
+            overflow: hidden;
+            transition: border-color .2s;
+        }
+
+        .image-preview:hover {
+            border-color: #0d6efd;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .image-preview .placeholder-text {
+            color: #8a97a8;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+        }
+
+        .btn-submit {
+            padding: 12px 34px;
+            font-weight: 600;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="card product-card">
+            <div class="card-header">
+                <h4 class="mb-0">➕ Add New Product</h4>
+                <small class="opacity-75">Fill the details below to add a product</small>
+            </div>
+
+            <div class="card-body">
+                <form id="productForm" novalidate>
+                    <!-- Product Image -->
+                    <div class="mb-4">
+                        <label class="form-label">Product Image</label>
+                        <div class="image-preview" id="imagePreview">
+                            <div class="placeholder-text">
+                                <div style="font-size: 40px;">🖼️</div>
+                                <div>Click to upload image</div>
+                                <small>(JPG, PNG - max 2MB)</small>
+                            </div>
+                            <img id="previewImg" alt="Preview">
+                        </div>
+                        <input type="file" class="form-control mt-2" id="productImage" accept="image/*" required>
+                    </div>
+
+                    <!-- Product Name -->
+                    <div class="mb-3">
+                        <label for="productName" class="form-label">Product Name</label>
+                        <input type="text" class="form-control" id="productName" placeholder="e.g. Wireless Headphones"
+                            required>
+                    </div>
+
+                    <!-- Category & Price -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-6">
+                            <label for="productCategory" class="form-label">Category</label>
+                            <select class="form-select" id="productCategory" required>
+                                <option value="" selected disabled>Select category</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="home">Home & Living</option>
+                                <option value="beauty">Beauty</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="productPrice" class="form-label">Price (LKR)</label>
+                            <input type="number" class="form-control" id="productPrice" placeholder="0.00" min="0"
+                                step="0.01" required>
+                        </div>
+                    </div>
+
+                    <!-- Stock Quantity -->
+                    <div class="mb-3">
+                        <label for="productStock" class="form-label">Stock Quantity</label>
+                        <input type="number" class="form-control" id="productStock" placeholder="e.g. 50" min="0"
+                            required>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-4">
+                        <label for="productDescription" class="form-label">Description</label>
+                        <textarea class="form-control" id="productDescription" rows="4"
+                            placeholder="Write a short description about the product..." required></textarea>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="d-flex gap-2 justify-content-end">
+                        <button type="reset" class="btn btn-outline-secondary btn-submit">Reset</button>
+                        <button type="button" class="btn btn-primary btn-submit" id="saveProductBtn">Save
+                            Product</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const imageInput = document.getElementById('productImage');
+        const previewImg = document.getElementById('previewImg');
+        const imagePreview = document.getElementById('imagePreview');
+        const placeholder = imagePreview.querySelector('.placeholder-text');
+
+        // Click preview box to open file dialog
+        imagePreview.addEventListener('click', () => imageInput.click());
+
+        // Preview uploaded image
+        imageInput.addEventListener('change', () => {
+            const file = imageInput.files[0];
+            if (file) {
+                if (file.size > 2 * 1024 * 1024) {
+                    alert('Image size must be less than 2MB');
+                    imageInput.value = '';
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImg.src = e.target.result;
+                    previewImg.style.display = 'block';
+                    placeholder.style.display = 'none';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // ... (ඔබගේ ඉහත image preview කේතය එහෙම්මම තියන්න) ...
+
+        // Save Product Button එක click කරාම වැඩ කරන function එක
+        function btnProductSave() {
+            // Values අල්ලගන්නවා
+            let productName = document.getElementById('productName').value;
+            let productCategory = document.getElementById('productCategory').value;
+            let productPrice = document.getElementById('productPrice').value;
+            let productStock = document.getElementById('productStock').value;
+            let productDescription = document.getElementById('productDescription').value;
+            let productImage = document.getElementById('productImage').files[0];
+
+            // Data Object එකකට හදාගන්නවා
+            let productData = {
+                name: productName,
+                category: productCategory,
+                price: productPrice,
+                stock: productStock,
+                description: productDescription,
+                imageName: productImage ? productImage.name : 'No image selected'
+            };
+
+            // Console එකේ ලස්සනට පෙන්නන්න
+            console.log("====== 🛒 New Product Saved ======");
+            console.table(productData); // Table එකක් විදියට පෙන්නනවා
+            console.log('Full Object:', productData);
+
+            // Validation (අවශ්‍ය නම් පමණක්)
+            if (!productName || !productCategory || !productPrice || !productStock || !productDescription) {
+                console.warn("⚠️ Please fill all the fields!");
+                return;
+            }
+
+            // ඔබට alert එකක් ඕන නම් මේක අන්කම්ම් කරන්න
+            // alert('✅ Product saved successfully! Check Console.');
+        }
+
+        // Button එකට Event Listener එක දෙනවා
+        document.getElementById('saveProductBtn').addEventListener('click', btnProductSave);
+
+        // Form එක submit වෙන එක නවත්තන්න (අනිවාර්යයෙන්ම මේක තියෙන්න ඕනේ)
+        document.getElementById('productForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+        });
+    </script>
+</body>
+
+</html>

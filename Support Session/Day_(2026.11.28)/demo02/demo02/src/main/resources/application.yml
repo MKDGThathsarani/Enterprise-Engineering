@@ -1,0 +1,9 @@
+spring:
+  datasource:
+    username: root
+    password: 1234
+    url : jdbc:mysql://localhost:3306/demo_db
+
+  jpa:
+    hibernate:
+      ddl-auto: update
