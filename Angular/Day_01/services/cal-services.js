@@ -1,7 +1,7 @@
 
 const gravity = 9.8;
-function sum(numberOne, numberTwo) {
-    return numberOne + numberTwo;
+function sum(numberOne, numberTwo,numberThree) {
+    return numberOne + numberTwo + numberThree;
 }
 
 function devide(numberOne, numberTwo) {
