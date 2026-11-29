@@ -1,6 +1,4 @@
-myFunction("John");
+const {sum} = require('./service/calc-service');
 
-function myFunction() {
-    console.log("Hello, World!");
-}
-
+console.log(calc)
+console.log(sum(10, 20))
