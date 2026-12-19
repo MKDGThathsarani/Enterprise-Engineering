@@ -1,12 +1,7 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+<app-nav></app-nav>
 
-@Component({
-  imports: [RouterOutlet],
-  selector: 'app-root',
-  styleUrl: './app.css',
-  templateUrl: './app.html',
-})
-export class App {
-  protected readonly title = signal('demo-app');
-}
+
+<h1>Hello, Githmi!</h1>
+
+<button>Click me!</button>
+<app-card></app-card>
