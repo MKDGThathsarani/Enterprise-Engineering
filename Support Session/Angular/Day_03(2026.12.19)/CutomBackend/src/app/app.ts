@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, OnInit, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { initFlowbite } from 'flowbite/lib/esm/components';
 
 @Component({
   imports: [RouterOutlet],
@@ -7,6 +8,11 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
+export class App implements OnInit{
   protected readonly title = signal('CutomBackend');
+
+  ngOnInit(): void {
+    initFlowbite();
+  }
 }
+
